@@ -23,7 +23,7 @@ public final class GboardTilePreferencesActivity extends Activity {
         try {
             ArrayList<String> navigationPath = resolveNavigationPath(getIntent());
             if (!navigationPath.isEmpty()) {
-                Intent settings = new Intent(this, GboardPatchesSettingsActivity.class)
+                Intent settings = GboardRootMountSettings.settingsIntent(this)
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP)
                         .putStringArrayListExtra(
                                 GboardPatchesSettingsActivity.EXTRA_NAVIGATION_PATH,

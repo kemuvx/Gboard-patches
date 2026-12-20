@@ -48,8 +48,7 @@ public final class WebClipboardTileService extends TileService {
     private void toggleTile() {
         if(!WebClipboardPreferences.isEnabled(WebClipboardPreferences.preferences(this))
                 && !WebClipboardLocalNetworkPermission.isGranted(this)) {
-            android.content.Intent settings=new android.content.Intent(this,
-                    dev.jason.gboardpatches.extension.settings.GboardPatchesSettingsActivity.class)
+            android.content.Intent settings=dev.jason.gboardpatches.extension.settings.GboardRootMountSettings.settingsIntent(this)
                     .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK | android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP)
                     .putStringArrayListExtra(
                         dev.jason.gboardpatches.extension.settings.GboardPatchesSettingsActivity.EXTRA_NAVIGATION_PATH,

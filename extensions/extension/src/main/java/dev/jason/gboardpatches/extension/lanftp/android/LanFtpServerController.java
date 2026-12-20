@@ -16,6 +16,7 @@ import dev.jason.gboardpatches.extension.lanftp.config.LanFtpPreferences;
 import dev.jason.gboardpatches.extension.lanftp.runtime.LanFtpSessionInfo;
 import dev.jason.gboardpatches.extension.lanftp.settings.GboardLanFtpSettingsFeature;
 import dev.jason.gboardpatches.extension.settings.GboardPatchesSettingsActivity;
+import dev.jason.gboardpatches.extension.settings.GboardRootMountSettings;
 import dev.jason.gboardpatches.extension.settings.GboardMoreSettingsGroupFeature;
 
 /** The single control seam for LAN FTP callers outside the runtime implementation. */
@@ -162,7 +163,7 @@ public final class LanFtpServerController {
     }
 
     public Intent settingsIntent() {
-        Intent intent = new Intent(context, GboardPatchesSettingsActivity.class)
+        Intent intent = GboardRootMountSettings.settingsIntent(context)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         ArrayList<String> path = new ArrayList<>();
         path.add(GboardMoreSettingsGroupFeature.class.getName());

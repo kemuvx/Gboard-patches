@@ -13,6 +13,7 @@ import dev.jason.gboardpatches.extension.R;
 import dev.jason.gboardpatches.extension.keyboard.GboardKeyboardToolsSettingsGroupFeature;
 import dev.jason.gboardpatches.extension.settings.GboardPatchesFeatureAvailability;
 import dev.jason.gboardpatches.extension.settings.GboardPatchesSettingsActivity;
+import dev.jason.gboardpatches.extension.settings.GboardRootMountSettings;
 import dev.jason.gboardpatches.extension.settings.GboardSettingsText;
 
 /**
@@ -137,10 +138,7 @@ public final class GboardTopRowPanelRuntime {
                         return;
                     }
                     try {
-                        Intent intent = new Intent();
-                        intent.setClassName(
-                                context.getPackageName(),
-                                GboardPatchesSettingsActivity.class.getName());
+                        Intent intent = GboardRootMountSettings.settingsIntent(context);
                         intent.putStringArrayListExtra(
                                 GboardPatchesSettingsActivity.EXTRA_NAVIGATION_PATH,
                                 new ArrayList<>(Arrays.asList(

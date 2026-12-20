@@ -2545,9 +2545,7 @@ public final class GboardPatchesSettingsActivity extends Activity
 
     private void coldRestartGboard(Context context, ArrayList<String> navigationPath) {
         try {
-            ComponentName patchesComponent =
-                    new ComponentName(context, GboardPatchesSettingsActivity.class);
-            Intent restartIntent = Intent.makeRestartActivityTask(patchesComponent);
+            Intent restartIntent = GboardRootMountSettings.restartIntent(context);
             restartIntent.putStringArrayListExtra(EXTRA_NAVIGATION_PATH, navigationPath);
             restartIntent.setPackage(context.getPackageName());
             context.startActivity(restartIntent);

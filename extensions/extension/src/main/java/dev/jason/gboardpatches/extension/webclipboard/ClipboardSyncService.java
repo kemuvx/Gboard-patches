@@ -35,6 +35,7 @@ import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.atomic.AtomicLong;
 
 import dev.jason.gboardpatches.extension.settings.GboardPatchesSettingsActivity;
+import dev.jason.gboardpatches.extension.settings.GboardRootMountSettings;
 
 public final class ClipboardSyncService extends Service {
     private static final String TAG = "GboardWebClipboard";
@@ -877,7 +878,7 @@ public final class ClipboardSyncService extends Service {
     }
 
     private Notification buildNotification(String statusText) {
-        Intent settingsIntent = new Intent(this, GboardPatchesSettingsActivity.class);
+        Intent settingsIntent = GboardRootMountSettings.settingsIntent(this);
         settingsIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         PendingIntent pendingIntent = PendingIntent.getActivity(
                 this,

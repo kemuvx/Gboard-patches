@@ -13,6 +13,7 @@ internal val gboardPatchesSettingsPatch = resourcePatch(
 
     dependsOn(
         gboardPatchesExtensionCarrierPatch,
+        gboardRootMountSettingsPatch,
         gboardPatchesPreviewAssetsPatch
     )
 

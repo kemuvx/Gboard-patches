@@ -122,7 +122,7 @@ public final class GboardPatchesFeatureAvailability {
             ApplicationInfo applicationInfo = packageManager.getApplicationInfo(
                     lookupContext.getPackageName(),
                     PackageManager.GET_META_DATA);
-            Bundle metaData = applicationInfo.metaData;
+            Bundle metaData = GboardRootMountSettings.featureMetadata(packageManager, applicationInfo);
             if (metaData == null) {
                 return false;
             }

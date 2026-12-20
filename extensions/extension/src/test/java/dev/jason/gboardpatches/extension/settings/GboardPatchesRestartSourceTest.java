@@ -33,10 +33,12 @@ public final class GboardPatchesRestartSourceTest {
         String navigation = read("src/main/java/dev/jason/gboardpatches/extension/settings/"
                 + "GboardPatchesNavigationPath.java");
 
-        Assert.assertTrue(activity.contains("Intent.makeRestartActivityTask"));
+        String route = read("src/main/java/dev/jason/gboardpatches/extension/settings/"
+                + "GboardRootMountSettings.java");
+        Assert.assertTrue(route.contains("Intent.makeRestartActivityTask"));
         Assert.assertTrue(activity.contains("System.exit(0)"));
         Assert.assertTrue(activity.contains(
-                "new ComponentName(context, GboardPatchesSettingsActivity.class)"));
+                "GboardRootMountSettings.restartIntent(context)"));
         Assert.assertTrue(activity.contains(
                 "restartIntent.putStringArrayListExtra("));
         Assert.assertTrue(activity.contains("GboardPatchesNavigationPath.capture("));
